@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111827">
+  <meta name="description" content="EduNova AI - Learn Smarter. Create Faster.">
+  <title>EduNova AI</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- ==============================
+       APP LOADER
+  =============================== -->
+  <div id="loader" class="loader">
+    <div class="loader-logo">
+      <div class="logo-orbit"></div>
+      <div class="robot-face">??</div>
+    </div>
+
+    <h1>EduNova AI</h1>
+    <p>Learn Smarter. Create Faster.</p>
+
+    <div class="loader-bar">
+      <span></span>
+    </div>
+  </div>
+
+
+  <!-- ==============================
+       MAIN APPLICATION
+  =============================== -->
+  <div id="app" class="app hidden">
+
+    <!-- ============================
+         TOP BAR
+    ============================= -->
+    <header class="topbar">
+
+      <button class="icon-button menu-button" id="menuButton" aria-label="Open menu">
+        ?
+      </button>
+
+      <div class="brand">
+        <div class="brand-logo">E</div>
+
+        <div class="brand-text">
+          <strong>EduNova</strong>
+          <small>AI</small>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <button class="icon-button" id="notificationButton" aria-label="Notifications">
+          ??
+          <span class="notification-dot"></span>
+        </button>
+
+        <button class="profile-button" id="profileButton">
+          <span>U</span>
+        </button>
+      </div>
+
+    </header>
+
+
+    <!-- ============================
+         SIDEBAR
+    ============================= -->
+    <aside class="sidebar" id="sidebar">
+
+      <div class="sidebar-header">
+        <div class="eiki-mini">??</div>
+
+        <div>
+          <strong>Eiki</strong>
+          <small>Your AI assistant</small>
+        </div>
+      </div>
+
+      <nav>
+
+        <button class="nav-item active" data-section="home">
+          <span>¦</span>
+          Home
+        </button>
+
+        <button class="nav-item" data-section="chat">
+          <span>??</span>
+          Chat
+        </button>
+
+        <button class="nav-item" data-section="image">
+          <span>??</span>
+          AI Image
+        </button>
+
+        <button class="nav-item" data-section="camera">
+          <span>??</span>
+          Camera
+        </button>
+
+        <button class="nav-item" data-section="create">
+          <span>??</span>
+          Create
+        </button>
+
+        <button class="nav-item" data-section="study">
+          <span>??</span>
+          Study
+        </button>
+
+      </nav>
+
+      <div class="sidebar-bottom">
+
+        <button class="nav-item" id="darkModeButton">
+          <span>??</span>
+          Dark Mode
+        </button>
+
+        <button class="nav-item" data-section="profile">
+          <span>??</span>
+          Settings
+        </button>
+
+      </div>
+
+    </aside>
+
+
+    <!-- ============================
+         OVERLAY
+    ============================= -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+
+    <!-- ============================
+         MAIN CONTENT
+    ============================= -->
+    <main class="main-content">
+
+
+      <!-- ==========================
+           HOME SECTION
+      =========================== -->
+      <section class="section active-section" id="home">
+
+        <div class="hero">
+
+          <div class="hero-text">
+
+            <span class="welcome-badge">
+              ? Your intelligent learning companion
+            </span>
+
+            <h1>
+              Learn Smarter.<br>
+              <span>Create Faster.</span>
+            </h1>
+
+            <p>
+              Meet Eiki — your AI assistant for learning,
+              creating, searching and getting things done.
+            </p>
+
+          </div>
+
+
+          <!-- EIKI -->
+          <div class="eiki-container">
+
+            <div class="eiki-glow"></div>
+
+            <div class="eiki-robot">
+
+              <div class="robot-antenna">
+                <span></span>
+              </div>
+
+              <div class="robot-head">
+
+                <div class="robot-eye left-eye"></div>
+                <div class="robot-eye right-eye"></div>
+
+                <div class="robot-mouth"></div>
+
+              </div>
+
+              <div class="robot-body">
+
+                <div class="robot-core">E</div>
+
+              </div>
+
+            </div>
+
+            <div class="eiki-name">
+              <strong>Eiki</strong>
+              <span>Ready to help</span>
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <!-- ==========================
+             SEARCH
+        =========================== -->
+        <div class="search-box">
+
+          <span class="search-icon">?</span>
+
+          <input
+            type="text"
+            id="globalSearch"
+            placeholder="Ask Eiki anything..."
+            autocomplete="off"
+          >
+
+          <button id="voiceButton" class="search-action">
+            ??
+          </button>
+
+          <button id="sendSearch" class="send-button">
+            ?
+          </button>
+
+        </div>
+
+
+        <!-- ==========================
+             QUICK ACTIONS
+        =========================== -->
+        <div class="quick-actions">
+
+          <button class="quick-card" data-section="chat">
+            <span class="quick-icon">??</span>
+            <strong>Chat</strong>
+            <small>Ask anything</small>
+          </button>
+
+          <button class="quick-card" data-section="camera">
+            <span class="quick-icon">??</span>
+            <strong>Camera</strong>
+            <small>Understand images</small>
+          </button>
+
+          <button class="quick-card" data-section="image">
+            <span class="quick-icon">??</span>
+            <strong>Create</strong>
+            <small>Generate images</small>
+          </button>
+
+          <button class="quick-card" data-section="study">
+            <span class="quick-icon">??</span>
+            <strong>Study</strong>
+            <small>Learn with Eiki</small>
+          </button>
+
+        </div>
+
+
+        <!-- ==========================
+             FEATURES
+        =========================== -->
+        <div class="section-heading">
+
+          <div>
+            <span class="eyebrow">EXPLORE</span>
+            <h2>Everything in one place</h2>
+          </div>
+
+        </div>
+
+
+        <div class="feature-grid">
+
+          <article class="feature-card blue-card">
+            <div class="feature-icon">??</div>
+            <h3>AI Assistant</h3>
+            <p>
+              Chat, ask questions and get help from Eiki.
+            </p>
+            <button data-section="chat">Try Eiki ?</button>
+          </article>
+
+          <article class="feature-card purple-card">
+            <div class="feature-icon">??</div>
+            <h3>AI Vision</h3>
+            <p>
+              Use your camera to understand objects and questions.
+            </p>
+            <button data-section="camera">Open Camera ?</button>
+          </article>
+
+          <article class="feature-card pink-card">
+            <div class="feature-icon">??</div>
+            <h3>AI Creation</h3>
+            <p>
+              Turn your ideas into creative images and designs.
+            </p>
+            <button data-section="image">Create ?</button>
+          </article>
+
+          <article class="feature-card green-card">
+            <div class="feature-icon">??</div>
+            <h3>Smart Study</h3>
+            <p>
+              Notes, quizzes, flashcards and study planning.
+            </p>
+            <button data-section="study">Study ?</button>
+          </article>
+
+        </div>
+
+
+        <!-- ==========================
+             RECENT CHATS
+        =========================== -->
+        <div class="section-heading recent-heading">
+
+          <div>
+            <span class="eyebrow">HISTORY</span>
+            <h2>Recent chats</h2>
+          </div>
+
+          <button id="clearChats" class="text-button">
+            Clear
+          </button>
+
+        </div>
+
+        <div id="recentChats" class="recent-chats">
+
+          <div class="empty-history">
+            <span>??</span>
+            <p>Your recent conversations will appear here.</p>
+          </div>
+
+        </div>
+
+      </section>
+
+
+      <!-- ==========================
+           CHAT SECTION
+      =========================== -->
+      <section class="section" id="chat">
+
+        <div class="page-header">
+
+          <div>
+            <span class="eyebrow">EIKI AI</span>
+            <h1>Chat with Eiki</h1>
+            <p>Ask questions, learn and create.</p>
+          </div>
+
+          <div class="status">
+            <span></span>
+            Online
+          </div>
+
+        </div>
+
+
+        <div class="chat-window">
+
+          <div class="chat-messages" id="chatMessages">
+
+            <div class="message assistant-message">
+
+              <div class="message-avatar">??</div>
+
+              <div class="message-content">
+                <strong>Eiki</strong>
+
+                <p>
+                  Hi! I'm Eiki. ??
+                  What would you like to learn or create today?
+                </p>
+              </div>
+
+            </div>
+
+          </div>
+
+
+          <div class="chat-input-area">
+
+            <button class="attach-button" id="attachButton">
+              +
+            </button>
+
+            <input
+              id="chatInput"
+              type="text"
+              placeholder="Message Eiki..."
+              autocomplete="off"
+            >
+
+            <button class="chat-voice" id="chatVoice">
+              ??
+            </button>
+
+            <button class="chat-send" id="chatSend">
+              ?
+            </button>
+
+          </div>
+
+        </div>
+
+      </section>
+
+
+      <!-- ==========================
+           IMAGE SECTION
+      =========================== -->
+      <section class="section" id="image">
+
+        <div class="page-header">
+
+          <div>
+            <span class="eyebrow">AI CREATION</span>
+            <h1>AI Image Generator</h1>
+            <p>Turn your imagination into an image.</p>
+          </div>
+
+        </div>
+
+
+        <div class="creation-panel">
+
+          <div class="creation-preview" id="imagePreview">
+
+            <div class="preview-icon">?</div>
+
+            <h2>Your creation will appear here</h2>
+
+            <p>
+              Describe what you want Eiki to create.
+            </p>
+
+          </div>
+
+
+          <div class="prompt-area">
+
+            <label for="imagePrompt">
+              Describe your image
+            </label>
+
+            <textarea
+              id="imagePrompt"
+              placeholder="Example: A futuristic classroom in space..."
+            ></textarea>
+
+            <button id="generateImage" class="primary-button">
+              ? Generate Image
+            </button>
+
+          </div>
+
+        </div>
+
+      </section>
+
+
+      <!-- ==========================
+           CAMERA SECTION
+      =========================== -->
+      <section class="section" id="camera">
+
+        <div class="page-header">
+
+          <div>
+            <span class="eyebrow">AI VISION</span>
+            <h1>Camera AI</h1>
+            <p>Show Eiki something and ask a question.</p>
+          </div>
+
+        </div>
+
+
+        <div class="camera-panel">
+
+          <div class="camera-preview" id="cameraPreview">
+
+            <div class="camera-placeholder">
+              <div>??</div>
+              <h2>Camera AI</h2>
+              <p>
+                Take or upload a picture for Eiki to analyze.
+              </p>
+            </div>
+
+            <video id="cameraVideo" autoplay playsinline></video>
+            <canvas id="cameraCanvas"></canvas>
+
+          </div>
+
+
+          <div class="camera-controls">
+
+            <button id="startCamera" class="primary-button">
+              ?? Start Camera
+            </button>
+
+            <button id="capturePhoto" class="secondary-button">
+              Capture
+            </button>
+
+            <label class="upload-button">
+              ?? Upload Image
+              <input
+                type="file"
+                id="imageUpload"
+                accept="image/*"
+                hidden
+              >
+            </label>
+
+          </div>
+
+
+          <div class="camera-question">
+
+            <input
+              id="cameraQuestion"
+              placeholder="Ask Eiki about the image..."
+            >
+
+            <button id="askCamera">
+              Ask Eiki
+            </button>
+
+          </div>
+
+        </div>
+
+      </section>
+
+
+      <!-- ==========================
+           CREATE SECTION
+      =========================== -->
+      <section class="section" id="create">
+
+        <div class="page-header">
+
+          <div>
+            <span class="eyebrow">PRODUCTIVITY</span>
+            <h1>Create with Eiki</h1>
+            <p>Make documents, presentations and more.</p>
+          </div>
+
+        </div>
+
+
+        <div class="tool-grid">
+
+          <button class="tool-card" data-tool="document">
+            <span>??</span>
+            <strong>Document</strong>
+            <small>Write with AI</small>
+          </button>
+
+          <button class="tool-card" data-tool="presentation">
+            <span>??</span>
+            <strong>Presentation</strong>
+            <small>Create slides</small>
+          </button>
+
+          <button class="tool-card" data-tool="spreadsheet">
+            <span>??</span>
+            <strong>Spreadsheet</strong>
+            <small>Organize data</small>
+          </button>
+
+          <button class="tool-card" data-tool="notes">
+            <span>??</span>
+            <strong>Notes</strong>
+            <small>Smart notes</small>
+          </button>
+
+          <button class="tool-card" data-tool="poster">
+            <span>??</span>
+            <strong>Poster</strong>
+            <small>Design ideas</small>
+          </button>
+
+          <button class="tool-card" data-tool="resume">
+            <span>??</span>
+            <strong>Resume</strong>
+            <small>Build your resume</small>
+          </button>
+
+        </div>
+
+      </section>
+
+
+      <!-- ==========================
+           STUDY SECTION
+      =========================== -->
+      <section class="section" id="study">
+
+        <div class="page-header">
+
+          <div>
+            <span class="eyebrow">SMART LEARNING</span>
+            <h1>Study with Eiki</h1>
+            <p>Your personal AI learning space.</p>
+          </div>
+
+        </div>
+
+
+        <div class="study-grid">
+
+          <article class="study-card">
+            <span>??</span>
+            <h3>Smart Notes</h3>
+            <p>Turn difficult topics into simple notes.</p>
+            <button data-study="notes">Open</button>
+          </article>
+
+          <article class="study-card">
+            <span>??</span>
+            <h3>Quiz Generator</h3>
+            <p>Create practice questions from any topic.</p>
+            <button data-study="quiz">Start</button>
+          </article>
+
+          <article class="study-card">
+            <span>???</span>
+            <h3>Flashcards</h3>
+            <p>Revise important facts quickly.</p>
+            <button data-study="flashcards">Practice</button>
+          </article>
+
+          <article class="study-card">
+            <span>??</span>
+            <h3>Study Planner</h3>
+            <p>Plan your learning and revision.</p>
+            <button data-study="planner">Plan</button>
+          </article>
+
+        </div>
+
+      </section>
+
+
+      <!-- ==========================
+           PROFILE SECTION
+      =========================== -->
+      <section class="section" id="profile">
+
+        <div class="page-header">
+
+          <div>
+            <span class="eyebrow">ACCOUNT</span>
+            <h1>Your Profile</h1>
+            <p>Manage your EduNova AI experience.</p>
+          </div>
+
+        </div>
+
+
+        <div class="profile-card">
+
+          <div class="profile-avatar">
+            U
+          </div>
+
+          <div class="profile-info">
+            <h2>EduNova User</h2>
+            <p>Free Plan</p>
+          </div>
+
+          <button class="secondary-button" id="upgradeButton">
+            Upgrade
+          </button>
+
+        </div>
+
+
+        <div class="settings-list">
+
+          <button>
+            <span>??</span>
+            Privacy & Security
+            <b>›</b>
+          </button>
+
+          <button>
+            <span>??</span>
+            Notifications
+            <b>›</b>
+          </button>
+
+          <button>
+            <span>??</span>
+            Language
+            <b>›</b>
+          </button>
+
+          <button>
+            <span>?</span>
+            Help & Support
+            <b>›</b>
+          </button>
+
+        </div>
+
+      </section>
+
+    </main>
+
+
+    <!-- ============================
+         MOBILE NAVIGATION
+    ============================= -->
+    <nav class="bottom-nav">
+
+      <button class="bottom-item active" data-section="home">
+        <span>¦</span>
+        <small>Home</small>
+      </button>
+
+      <button class="bottom-item" data-section="chat">
+        <span>??</span>
+        <small>Chat</small>
+      </button>
+
+      <button class="bottom-item eiki-bottom" data-section="chat">
+        ??
+      </button>
+
+      <button class="bottom-item" data-section="image">
+        <span>??</span>
+        <small>Create</small>
+      </button>
+
+      <button class="bottom-item" data-section="profile">
+        <span>??</span>
+        <small>Profile</small>
+      </button>
+
+    </nav>
+
+
+    <!-- ============================
+         NOTIFICATION PANEL
+    ============================= -->
+    <div class="modal" id="notificationModal">
+
+      <div class="modal-box">
+
+        <button class="modal-close" data-close="notificationModal">
+          ×
+        </button>
+
+        <h2>Notifications</h2>
+
+        <div class="notification-item">
+          <span>??</span>
+          <div>
+            <strong>Eiki is ready</strong>
+            <p>Ask me anything.</p>
+          </div>
+        </div>
+
+        <div class="notification-item">
+          <span>?</span>
+          <div>
+            <strong>New feature</strong>
+            <p>Explore AI Creation.</p>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- ============================
+         PROFILE MODAL
+    ============================= -->
+    <div class="modal" id="profileModal">
+
+      <div class="modal-box">
+
+        <button class="modal-close" data-close="profileModal">
+          ×
+        </button>
+
+        <div class="profile-modal-avatar">
+          U
+        </div>
+
+        <h2>EduNova User</h2>
+        <p>Welcome to EduNova AI.</p>
+
+        <button class="primary-button" data-section="profile">
+          Open Profile
+        </button>
+
+      </div>
+
+    </div>
+
+
+    <!-- ============================
+         TOAST
+    ============================= -->
+    <div id="toast" class="toast">
+      <span id="toastIcon">?</span>
+      <span id="toastText">Done</span>
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+
+</body>
+</html>
