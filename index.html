@@ -1,29 +1,75 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>EduNova AI</title>
+  <meta name="theme-color" content="#f7f8fc">
+  <meta name="description" content="A friendly place to explore questions, practice, and learn with EduNova.">
+  <title>EduNova — Your curious corner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Main navigation">
+      <a class="brand" href="#home" aria-label="EduNova home">
+        <img src="logo.png" alt="" class="brand-logo">
+        <span>Edu<span>Nova</span></span>
+      </a>
+      <div class="nav-label">YOUR SPACE</div>
+      <a class="nav-item active" href="#home"><span class="nav-icon">⌂</span> Home</a>
+      <a class="nav-item" href="#explore"><span class="nav-icon">✳</span> Explore topics</a>
+      <a class="nav-item" href="#game"><span class="nav-icon">🎮</span> Learning games</a>
+      <div class="sidebar-note"><span class="sparkle">✦</span><strong>Stay curious!</strong><p>Every big idea starts with one small question.</p></div>
+      <div class="sidebar-bottom"><span class="avatar">E</span><span><strong>Eiki</strong><small>Your study buddy</small></span><span class="online-dot" aria-label="Ready"></span></div>
+    </aside>
 
-  <div class="container">
-    <img src="logo.png" alt="EduNova AI Logo" class="logo">
+    <main id="home" class="main-content">
+      <header class="topbar"><span class="breadcrumb">My learning space <span>/</span> Home</span><span class="grade-pill"><span>✦</span> Made for curious minds</span></header>
+      <section class="welcome">
+        <div class="welcome-copy"><div class="eyebrow"><span class="sun">☀</span> YOUR IDEAS START HERE</div>
+          <h1>Hey there, <span>curious mind!</span></h1>
+          <p>What would you like to learn today?</p>
+        </div>
+        <div class="welcome-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="planet">✦</div><span class="star star-a">✦</span><span class="star star-b">✧</span><span class="star star-c">·</span></div>
+      </section>
 
-    <h1>EduNova AI</h1>
-    <p>Learn Smarter. Create Faster.</p>
+      <section class="ask-card" aria-labelledby="ask-title">
+        <div class="card-heading"><div class="eiki-icon">✦</div><div><h2 id="ask-title">Ask Eiki anything</h2><p>Big question or tiny wonder—let’s figure it out together.</p></div><span class="ready"><i></i> READY TO HELP</span></div>
+        <form id="askForm" class="ask-form">
+          <label class="sr-only" for="userInput">Type your question</label>
+          <input type="text" id="userInput" placeholder="Try “Why is the sky blue?”" autocomplete="off">
+          <button type="submit">Ask Eiki <span aria-hidden="true">↗</span></button>
+        </form>
+        <div class="suggestions-label">NOT SURE WHERE TO START? TRY ONE OF THESE</div>
+        <div class="suggestions" id="suggestions">
+          <button type="button" class="suggestion" data-question="How do plants make their own food?">🌱 <span>How do plants make food?</span></button>
+          <button type="button" class="suggestion" data-question="Can you explain fractions with an example?">➗ <span>Explain fractions</span></button>
+          <button type="button" class="suggestion" data-question="Why do we have seasons?">🌍 <span>Why do we have seasons?</span></button>
+        </div>
+        <div id="answer" class="answer" role="status" aria-live="polite" hidden></div>
+        <p class="demo-note">Eiki explains ideas step by step. Ask a grown-up if something needs checking.</p>
+      </section>
+      <section id="game" class="game-section">
+        <div class="section-title"><div><div class="eyebrow">PLAY & LEARN</div><h2>Brain Quest</h2></div><span class="section-subtitle">A quick quiz that runs right here on this site.</span></div>
+        <div class="game-card"><div class="game-top"><span class="game-badge">🧠 MINI CHALLENGE</span><span id="score">⭐ 0 points</span></div><p id="game-question" class="game-question"></p><div id="game-options" class="game-options"></div><p id="game-feedback" class="game-feedback" aria-live="polite"></p><button id="next-question" class="next-button" hidden>Next question <span>→</span></button></div>
+      </section>
 
-    <div class="chat-box">
-      <input type="text" id="userInput" placeholder="Ask EduNova AI anything...">
-      <button onclick="askAI()">Ask</button>
-    </div>
-
-    <div id="answer"></div>
+      <section id="explore" class="explore-section">
+        <div class="section-title"><div><div class="eyebrow">PICK A PATH</div><h2>Explore what you love</h2></div><span class="section-subtitle">There’s always something new to discover.</span></div>
+        <div class="topic-grid">
+          <button class="topic-card science" data-question="Help me explore a science question"><span class="topic-icon">⚗️</span><span class="topic-title">Science</span><span class="topic-desc">Discover how the world works</span><span class="topic-arrow">↗</span></button>
+          <button class="topic-card math" data-question="Help me practice a math problem"><span class="topic-icon">🧩</span><span class="topic-title">Math</span><span class="topic-desc">Make tricky things click</span><span class="topic-arrow">↗</span></button>
+          <button class="topic-card words" data-question="Help me with reading or writing"><span class="topic-icon">📚</span><span class="topic-title">Words & stories</span><span class="topic-desc">Read, write, and imagine</span><span class="topic-arrow">↗</span></button>
+          <button id="practice" class="topic-card create" data-question="Give me a fun creative challenge"><span class="topic-icon">🎨</span><span class="topic-title">Get creative</span><span class="topic-desc">Try an idea of your own</span><span class="topic-arrow">↗</span></button>
+        </div>
+      </section>
+      <footer>Keep asking questions. That’s how learning begins. <span>✦</span></footer>
+    </main>
   </div>
-
+  <script src="config.js"></script>
   <script src="app.js"></script>
-
 </body>
 </html>
