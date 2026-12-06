@@ -1,0 +1,11 @@
+name = "edunova-ai-helper"
+main = "src/index.js"
+compatibility_date = "2026-12-06"
+
+[ai]
+binding = "AI"
+
+# After deployment, set this to the exact GitHub Pages origin, e.g.
+# https://yourname.github.io (or https://yourname.github.io/repository)
+[vars]
+ALLOWED_ORIGIN = "https://YOUR-USERNAME.github.io"
